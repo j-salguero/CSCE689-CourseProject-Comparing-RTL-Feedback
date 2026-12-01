@@ -43,3 +43,10 @@ def generate_LLM_feedback_summary(LLM_prompt_plus_raw_feedback):
 
 	# return the results
 	return LLM_generated_feedback_summary
+
+def save_LLM_generated_feedback_summary(LLM_generated_feedback_summary, output_file_path):
+	"""Save the LLM-generated feedback summary into a text file"""
+
+	# save the feedback summary into a new file
+	with open(output_file_path, "w") as output_file:
+		output_file.write(LLM_generated_feedback_summary)
