@@ -5,7 +5,7 @@ In the summary, you should include:
 - Whether the RTL design passed or failed the provided test(s)
 - Any relevant error messages
 - Expected vs actual results
-- Number of tests completed, passed, or failed
+- Number of tests completed, passed, or failed. Only mention the total number of test cases if it's explicitly stated in the raw feedback. Don't assume the number of failures is equal to the total number of tests run.  
 
 You may add more information from the raw simulation results if they are relevant to fixing the error. However, only use information that is provided in the raw simulation feedback, do not make up any missing details or suggest potential repairs. 
 

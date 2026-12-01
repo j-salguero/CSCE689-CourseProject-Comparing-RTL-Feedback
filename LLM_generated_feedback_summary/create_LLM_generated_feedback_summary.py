@@ -1,3 +1,6 @@
+from openai import OpenAI
+import os
+
 def read_LLM_summary_prompt(LLM_written_prompt):
 	"""Read and save the provided LLM-generated feedback summary prompt"""
 	
@@ -20,3 +23,23 @@ def add_raw_feedback_to_LLM_prompt(LLM_prompt, raw_feedback):
 
 	# return the full written prompt as a string
 	return LLM_prompt_plus_raw_feedback
+
+def generate_LLM_feedback_summary(LLM_prompt_plus_raw_feedback):
+	"""Use the update prompt containing the raw feedback to generate LLM feeback summary """
+	
+	# using OpenAI to access an LLM
+	# using TAMU's AP
+	# create client
+	client = OpenAI(api_key = os.environ["TAMU_API_KEY"], base_url = "https://chat-api.tamu.ai/openai")
+	
+	# send the updated prompt to LLM
+	response = client.chat.completions.create(model = "protected.gpt-4.1-mini", messages = [{"role": "user", "content": LLM_prompt_plus_raw_feedback}], stream = True)
+	
+	# save the results
+	LLM_generated_feedback_summary = ""
+	for i in response:
+		if i.choices and i.choices[0].delta.content:
+			LLM_generated_feedback_summary += i.choices[0].delta.content
+
+	# return the results
+	return LLM_generated_feedback_summary
