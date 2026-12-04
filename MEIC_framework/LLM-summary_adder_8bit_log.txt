@@ -1,0 +1,129 @@
+Reading pref.tcl
+
+# 2021.3
+
+# do wave.do
+# Model Technology ModelSim SE vmap 2021.3 Lib Mapping Utility 2021.07 Jul 13 2021
+# vmap work ./lib/work 
+# Copying /opt/coe/mentorgraphics/modelsim-2021.3/modeltech/linux/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# Model Technology ModelSim SE vlog 2021.3 Compiler 2021.07 Jul 13 2021
+# Start time: 17:12:18 on Dec 04,2026
+# vlog -work work ./design/adder_8bit_func_logical_error.v ./design/tb.v -l ./design/vcompile.txt 
+# -- Compiling module adder_8bit
+# -- Compiling module full_adder
+# -- Compiling module tb
+# 
+# Top level modules:
+# 	tb
+# End time: 17:12:18 on Dec 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.tb -l ./design/vsim.txt -wlf ./vsim.wlf 
+# Start time: 17:12:18 on Dec 04,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE 2021.3 Jul 13 2021 Linux 4.18.0-553.191.1.el8_10.x86_64
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb(fast)
+# Loading work.adder_8bit(fast)
+# Loading work.full_adder(fast)
+# This is testbench input: a=8'H95, b=8'He3, cin=1'b1, and expected_result=9'H179, but the result is data_out=9'H000; please fix the error
+# ** Note: $finish    : ./design/tb.v(37)
+#    Time: 10 ns  Iteration: 0  Instance: /tb
+# End time: 17:12:19 on Dec 04,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 2021.3
+
+# do wave.do
+# Model Technology ModelSim SE vmap 2021.3 Lib Mapping Utility 2021.07 Jul 13 2021
+# vmap work ./lib/work 
+# Copying /opt/coe/mentorgraphics/modelsim-2021.3/modeltech/linux/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# Model Technology ModelSim SE vlog 2021.3 Compiler 2021.07 Jul 13 2021
+# Start time: 17:12:25 on Dec 04,2026
+# vlog -work work ./design/adder_8bit_func_logical_error.v ./design/tb.v -l ./design/vcompile.txt 
+# -- Compiling module adder_8bit
+# -- Compiling module full_adder
+# -- Compiling module tb
+# 
+# Top level modules:
+# 	tb
+# End time: 17:12:25 on Dec 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.tb -l ./design/vsim.txt -wlf ./vsim.wlf 
+# Start time: 17:12:25 on Dec 04,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE 2021.3 Jul 13 2021 Linux 4.18.0-553.191.1.el8_10.x86_64
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb(fast)
+# Loading work.adder_8bit(fast)
+# Loading work.full_adder(fast)
+# ===========Your Design Passed===========
+# quit
+# End time: 17:12:26 on Dec 04,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+/home/grads/j/jsalguero/CSCE689-CourseProject-Comparing-RTL-Feedback/MEIC_framework
+Save to json: 'DebugGPT_2026-12-04_17-12.json'
+Save to json: 'ScoreGPT_2026-12-04_17-12.json'
+
+-GPTFIXer:
+```verilog
+module adder_8bit(
+    input [7:0] a, b, 
+    input cin, 
+    output [7:0] sum, 
+    output cout);
+    
+    wire [7:0] c;
+
+    full_adder FA0 (.a(a[0]), .b(b[0]), .cin(cin),   .sum(sum[0]), .cout(c[0]));
+    full_adder FA1 (.a(a[1]), .b(b[1]), .cin(c[0]),  .sum(sum[1]), .cout(c[1]));
+    full_adder FA2 (.a(a[2]), .b(b[2]), .cin(c[1]),  .sum(sum[2]), .cout(c[2]));
+    full_adder FA3 (.a(a[3]), .b(b[3]), .cin(c[2]),  .sum(sum[3]), .cout(c[3]));
+    full_adder FA4 (.a(a[4]), .b(b[4]), .cin(c[3]),  .sum(sum[4]), .cout(c[4]));
+    full_adder FA5 (.a(a[5]), .b(b[5]), .cin(c[4]),  .sum(sum[5]), .cout(c[5]));
+    full_adder FA6 (.a(a[6]), .b(b[6]), .cin(c[5]),  .sum(sum[6]), .cout(c[6]));
+    full_adder FA7 (.a(a[7]), .b(b[7]), .cin(c[6]),  .sum(sum[7]), .cout(c[7]));
+
+    assign cout = c[7]; 
+endmodule
+
+module full_adder (input a, b, cin, output sum, cout);
+    assign {cout, sum} = a + b + cin;
+endmodule
+```
+
+-GPTJUDGE:
+original code: 40
+modified code: 90
+
+-System: original code: 40
+modified code: 90
+
+-System: Move on
+
+
+-System: RTL code fixed with 1 iteration(s)

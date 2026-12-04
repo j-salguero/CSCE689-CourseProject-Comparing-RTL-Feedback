@@ -15,6 +15,9 @@ import sys
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from experiments.create_structured_simulation_feedback import extract_raw_feedback, format_raw_feedback
 
+# need to be able to access the files for my LLM-generated feedback
+from LLM_generated_feedback_summary.create_LLM_generated_feedback_summary import read_LLM_summary_prompt, add_raw_feedback_to_LLM_prompt, generate_LLM_feedback_summary, save_LLM_generated_feedback_summary
+
 def Create_Work_Dir(design_path, work_path):
     if not os.path.exists(work_path):
         os.makedirs(work_path)
@@ -89,7 +92,13 @@ def Start_Debug(json_data):
             if sim_feedback_type == "structured" and sim is not None:
                 important_feedback_info = extract_raw_feedback(sim)
                 sim = format_raw_feedback(important_feedback_info)
-
+            if sim_feedback_type == "LLM-summary" and sim is not None:
+                LLM_prompt_path = os.path.join(os.path.dirname(Root_path), "LLM_generated_feedback_summary", "prompt_LLM_generated_feedback_summary.txt")
+                LLM_summary_prompt = read_LLM_summary_prompt(LLM_prompt_path)
+                LLM_full_prompt = add_raw_feedback_to_LLM_prompt(LLM_summary_prompt, sim)
+                sim = generate_LLM_feedback_summary(LLM_full_prompt)
+                # save the summary
+                save_LLM_generated_feedback_summary(sim, os.path.join(work_path, f"LLM_summary_{i}.txt"))
             if sim is not None:
                 Question = f"The Spec(design description) is\n\n{spec}\n\nThe Design Code is\n\n{design}\n\nThe Simulation Report is\n\n{sim}\n\nPlease fix the error according to the simulation report."
             else:

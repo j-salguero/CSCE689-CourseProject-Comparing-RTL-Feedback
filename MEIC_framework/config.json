@@ -6,5 +6,5 @@
 
     "Work_Dir_name":"workdir",
     "Origin_design_path":"/home/grads/j/jsalguero/CSCE689-CourseProject-Comparing-RTL-Feedback/MEIC_subset_testing_dataset/alu",
-    "Feedback_Type": "structured"
+    "Feedback_Type": "LLM-summary"
 }
