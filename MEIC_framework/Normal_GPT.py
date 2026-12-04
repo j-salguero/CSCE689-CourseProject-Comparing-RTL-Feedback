@@ -7,7 +7,9 @@ from datetime import datetime
 import copy
 
 class GPT:
-    proxy_url = "https://api.openai.com/v1"
+    # using TAMU API
+    proxy_url = "https://chat-api.tamu.ai/openai"
+    #proxy_url = "https://api.openai.com/v1"
     try:
         current_dir = os.path.dirname(os.path.realpath(__file__))
     except:
@@ -17,16 +19,21 @@ class GPT:
     gpt_msg = {"role": "assistant", "content": ""}
 
     def __init__(self, log_name) -> None:
-        with open(self.current_dir + "\\api.ini", "r") as api:
-            OpenAI_API = api.read()
-        self.client = OpenAI(api_key=OpenAI_API, base_url=self.proxy_url)
+        #with open(self.current_dir + "\\api.ini", "r") as api:
+        #    OpenAI_API = api.read()
+        #self.client = OpenAI(api_key=OpenAI_API, base_url=self.proxy_url)
+        self.client = OpenAI(api_key = os.environ["TAMU_API_KEY"], base_url = self.proxy_url)
+        self.model = "protected.gpt-4.1-mini"
         self.init_time = datetime.now().strftime("%Y-%m-%d_%H-%M")
         self.json_name = f"{log_name}_{self.init_time}.json"
 
-        self.json_dir = os.path.join(self.current_dir + "\\json", self.json_name)
+        json_folder = os.path.join(self.current_dir, "json")
+        os.makedirs(json_folder, exist_ok = True)
+        self.json_dir = os.path.join(json_folder, self.json_name)
+        #self.json_dir = os.path.join(self.current_dir + "\\json", self.json_name)
         self.json_content = {"time": self.init_time}
 
-        os.makedirs(self.current_dir + "\\json", exist_ok=True)
+        #os.makedirs(self.current_dir + "\\json", exist_ok=True)
         with open(self.json_dir, "w", encoding="UTF-8") as file:
             json.dump(self.json_content, file, indent=4)
         print(f"Save to json: '{self.json_name}'")
@@ -71,16 +78,22 @@ class GPT:
         ],
     ):
         ask_time = datetime.now().strftime("%H:%M:%S")
-        completion = self.client.chat.completions.create(
-            model="gpt-4-turbo", temperature=temperture, messages=message
-        )
-        gpt_res = completion.choices[0].message
+        #completion = self.client.chat.completions.create(
+        #    model="gpt-4-turbo", temperature=temperture, messages=message
+        #)
+        #gpt_res = completion.choices[0].message
+        response = self.client.chat.completions.create(model = self.model, messages = message, stream = True)
+        gpt_res = ""
+        for i in response:
+            if i.choices and i.choices[0].delta.content:
+                gpt_res += i.choices[0].delta.content
         response_time = datetime.now().strftime("%H:%M:%S")
 
         self.json_content[ask_time] = message
-        self.json_content[response_time] = [{"GPT": gpt_res.content}]
+        self.json_content[response_time] = [{"GPT": gpt_res}] #.content}]
         self.save_json()
-        return gpt_res.content
+        #return gpt_res.content
+        return gpt_res
 
     def Get_Code_Score(self, spec, code0, code1, temperture=0.7):
         score_start_time = time.time()

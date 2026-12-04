@@ -1,0 +1,23 @@
+{
+    "Start time": "2026-12-04 15:35:23",
+    "Debug_list": [
+        {
+            "module_name": "adder_8bit_func_logical_error",
+            "module_list": [
+                {
+                    "Name": "adder_8bit_func_logical_error",
+                    "Is_Success": true,
+                    "Error_type": "func",
+                    "Iterations": 1,
+                    "Total_time": 7.32,
+                    "Sim_time": 3.07,
+                    "Debug_time": 3.32,
+                    "Score_time": 0.78,
+                    "Trans_time": 0.15
+                }
+            ]
+        }
+    ],
+    "End time": "2026-12-04 15:35:31",
+    "Total time": 7.33
+}

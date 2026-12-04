@@ -41,7 +41,7 @@ def Start_Debug(json_data):
     Design_name = json_data.get("Design_name")
     Origin_design_path = json_data.get("Origin_design_path")
     # also need to update these paths for Linux
-    work_path = os.path.join(Rooth_path, json_data.get("Work_Dir_name"), Design_name)
+    work_path = os.path.join(Root_path, json_data.get("Work_Dir_name"), Design_name)
     work_design_path = os.path.join(work_path, "design")
     #work_path = Root_path + "\\" + json_data.get("Work_Dir_name") + "\\" + Design_name
     #work_design_path = work_path + "\\design"
@@ -59,7 +59,7 @@ def Start_Debug(json_data):
     modelsim_done(work_path)
     Sim_time_list.append(One_sim_time)
 
-    max_i = 10
+    max_i = 10  #10
     GPT = GPTs.GPTS(
         "DebugGPT", "asst_HvM228Prmecq2ILVkS7GkLYx"
     ) 
@@ -143,11 +143,16 @@ def Start_Debug(json_data):
 
         Debug_end_time = time.time()
         Total_time = Debug_end_time - Debug_start_time
+        # update file paths for Linux
         if Debug_Success:
-            os.mkdir(work_path + "\\Success Output")
-            Debug_Files.Create_Design(work_path + "\\Success Output")
+            success_output_path = os.path.join(work_path, "Success Output")
+            os.mkdir(success_output_path)
+            #os.mkdir(work_path + "\\Success Output")
+            Debug_Files.Create_Design(success_output_path)
+            #Debug_Files.Create_Design(work_path + "\\Success Output")
             with open(
-                work_path + f"\\Success Output\\{str(i)} times.txt",
+                os.path.join(success_output_path, f"{str(i)} times.txt"),
+                #work_path + f"\\Success Output\\{str(i)} times.txt",
                 "a",
                 encoding="UTF-8",
             ) as file:
@@ -156,10 +161,14 @@ def Start_Debug(json_data):
                 )
 
         else:
-            os.mkdir(work_path + "\\Fail Output")
-            Debug_Files.Create_Design(work_path + "\\Fail Output")
+            fail_output_path = os.path.join(work_path, "Fail Output")
+            os.mkdir(fail_output_path)
+            #os.mkdir(work_path + "\\Fail Output")
+            Debug_Files.Create_Design(fail_output_path)
+            #Debug_Files.Create_Design(work_path + "\\Fail Output")
             with open(
-                work_path + f"\\Fail Output\\{str(i+1)} times.txt",
+                os.path.join(fail_output_path, f"{str(i+1)} times.txt"),
+                #work_path + f"\\Fail Output\\{str(i+1)} times.txt",
                 "a",
                 encoding="UTF-8",
             ) as file:
@@ -188,7 +197,8 @@ def main():
     start_time = time.time()
     init_time = datetime.now().strftime("%Y-%m-%d_%H-%M")
     Json_Start_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    Config_path = Root_path + "\\config.json"
+    Config_path = os.path.join(Root_path, "config.json")
+    #Config_path = Root_path + "\\config.json"
     with open(Config_path, "r", encoding="utf-8") as f:
         json_data = json.load(f)
     output_json = os.path.join("Output", f"Output_{init_time}.json")

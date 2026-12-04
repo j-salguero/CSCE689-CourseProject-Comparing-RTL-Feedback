@@ -1,0 +1,23 @@
+{
+    "Start time": "2026-12-04 15:20:58",
+    "Debug_list": [
+        {
+            "module_name": "alu_func_logical_error",
+            "module_list": [
+                {
+                    "Name": "alu_func_logical_error",
+                    "Is_Success": true,
+                    "Error_type": "func",
+                    "Iterations": 0,
+                    "Total_time": 1.66,
+                    "Sim_time": 1.47,
+                    "Debug_time": 0,
+                    "Score_time": 0,
+                    "Trans_time": 0.19
+                }
+            ]
+        }
+    ],
+    "End time": "2026-12-04 15:20:59",
+    "Total time": 1.68
+}

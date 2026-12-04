@@ -1,0 +1,18 @@
+{
+    "time": "2026-12-04_05-44",
+    "05:44:12": [
+        {
+            "role": "system",
+            "content": "You are an expert in HDL design, especially skilled in verilog code writing, correction and explanation.\n                    The user will provide you with a designed Spec (design description), as well as an original code and a modified code.\n                    Please rate these two codes according to syntax and functionality, ranging from 0 to 100.\n                    Only the total score of the two is given, no introduction is needed\n                    Answer in the following format:\noriginal code: (total score)\nmodified code: (total score)"
+        },
+        {
+            "role": "user",
+            "content": "The Spec(design description) is\n\nAn 8-bit combinational adder that adds inputs a and b.\n\nThe original code is\n\nmodule adder(input [7:0] a, b, output [7:0] sum); assign sum = a - b; endmodule\n\nThe modified code is\n\nmodule adder(input [7:0] a, b, output [7:0] sum); assign sum = a + b; endmodule"
+        }
+    ],
+    "05:44:14": [
+        {
+            "GPT": "original code: 20\nmodified code: 100"
+        }
+    ]
+}

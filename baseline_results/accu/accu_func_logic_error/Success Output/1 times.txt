@@ -1,0 +1,1 @@
+RTL code fixed with 6.505125522613525 seconds and 1 iteration(s)

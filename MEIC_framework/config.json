@@ -1,9 +1,9 @@
 {
-    "Design_name" : "adder_8bit_syn_sub-exprs",
-    "Design_File": "adder_8bit_syn_sub-exprs.v",
+    "Design_name" : "adder_8bit_func_logical_error", 
+    "Design_File": "adder_8bit_func_logical_error.v",
     "Spec_File": "design_description.txt",
     "Testbench_File": "tb.v",
 
     "Work_Dir_name":"workdir",
-    "Origin_design_path":"ErrorSet\\adder_8bit"
+    "Origin_design_path":"/home/grads/j/jsalguero/CSCE689-CourseProject-Comparing-RTL-Feedback/MEIC_subset_testing_dataset/adder_8bit"
 }

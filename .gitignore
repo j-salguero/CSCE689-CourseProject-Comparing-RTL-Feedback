@@ -12,3 +12,11 @@ api.ini
 
 # and ignore the generated simulation output
 *.wlf
+modelsim.ini
+transcript
+
+# ignore temporary MEIC simulation files
+MEIC_framework/workdir/
+
+# ignore unreviewed LLM conversation logs
+MEIC_framework/json/

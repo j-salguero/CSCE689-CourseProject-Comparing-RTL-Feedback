@@ -1,0 +1,23 @@
+{
+    "Start time": "2026-12-04 08:09:32",
+    "Debug_list": [
+        {
+            "module_name": "adder_8bit_syn_sub-exprs",
+            "module_list": [
+                {
+                    "Name": "adder_8bit_syn_sub-exprs",
+                    "Is_Success": false,
+                    "Error_type": "func",
+                    "Iterations": 0,
+                    "Total_time": 9.11,
+                    "Sim_time": 3.0,
+                    "Debug_time": 4.37,
+                    "Score_time": 1.53,
+                    "Trans_time": 0.21
+                }
+            ]
+        }
+    ],
+    "End time": "2026-12-04 08:09:41",
+    "Total time": 9.12
+}
