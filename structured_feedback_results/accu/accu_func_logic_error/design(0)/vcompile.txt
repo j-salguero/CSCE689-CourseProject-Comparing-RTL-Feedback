@@ -1,0 +1,10 @@
+Model Technology ModelSim SE vlog 2021.3 Compiler 2021.07 Jul 13 2021
+Start time: 16:44:53 on Dec 04,2026
+vlog -work work ./design/accu_func_logic_error.v ./design/tb.v -l ./design/vcompile.txt 
+-- Compiling module accu
+-- Compiling module tb
+
+Top level modules:
+	tb
+End time: 16:44:53 on Dec 04,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

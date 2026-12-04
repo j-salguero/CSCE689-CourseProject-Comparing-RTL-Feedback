@@ -1,0 +1,23 @@
+{
+    "Start time": "2026-12-04 16:44:52",
+    "Debug_list": [
+        {
+            "module_name": "accu_func_logic_error",
+            "module_list": [
+                {
+                    "Name": "accu_func_logic_error",
+                    "Is_Success": true,
+                    "Error_type": "func",
+                    "Iterations": 1,
+                    "Total_time": 6.63,
+                    "Sim_time": 3.39,
+                    "Debug_time": 2.29,
+                    "Score_time": 0.76,
+                    "Trans_time": 0.18
+                }
+            ]
+        }
+    ],
+    "End time": "2026-12-04 16:44:59",
+    "Total time": 6.64
+}

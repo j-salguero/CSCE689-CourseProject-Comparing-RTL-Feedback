@@ -1,0 +1,4 @@
+Name,Is_Success,Error_type,Iterations,Total_time,Sim_time,Debug_time,Score_time,Trans_time
+alu_func_logical_error,,,,,,,,
+alu_func_logical_error,True,func,0,1.57,1.44,0,0,0.13
+,,,,,,,,

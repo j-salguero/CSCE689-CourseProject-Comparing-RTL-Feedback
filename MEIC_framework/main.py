@@ -9,7 +9,11 @@ import Debug_Files as DF
 import GPTs
 import Normal_GPT
 from Update_csv import update_csv
+import sys
 
+# need to be able to access the files I have in my experiemnts folder
+sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+from experiments.create_structured_simulation_feedback import extract_raw_feedback, format_raw_feedback
 
 def Create_Work_Dir(design_path, work_path):
     if not os.path.exists(work_path):
@@ -40,6 +44,9 @@ def Start_Debug(json_data):
     Debug_start_time = time.time()
     Design_name = json_data.get("Design_name")
     Origin_design_path = json_data.get("Origin_design_path")
+    # need to be able to choose which type of simulation feedback I'm using for this round of testing
+    # raw feedback stays as the default
+    sim_feedback_type = json_data.get("Feedback_Type", "raw")
     # also need to update these paths for Linux
     work_path = os.path.join(Root_path, json_data.get("Work_Dir_name"), Design_name)
     work_design_path = os.path.join(work_path, "design")
@@ -77,6 +84,11 @@ def Start_Debug(json_data):
                 print("\n\n-System: RTL code fixed with " + str(i) + " iteration(s)")
                 Debug_Success = True
                 break
+
+            # need to check what type of feedback is being used
+            if sim_feedback_type == "structured" and sim is not None:
+                important_feedback_info = extract_raw_feedback(sim)
+                sim = format_raw_feedback(important_feedback_info)
 
             if sim is not None:
                 Question = f"The Spec(design description) is\n\n{spec}\n\nThe Design Code is\n\n{design}\n\nThe Simulation Report is\n\n{sim}\n\nPlease fix the error according to the simulation report."
